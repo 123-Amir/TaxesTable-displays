@@ -1,0 +1,200 @@
+/* Table Styles */
+
+.ds-table-wrapper {
+  background-color: var(--color-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.ds-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-family-base);
+}
+
+/* Table Header */
+.ds-table thead {
+  background-color: var(--table-header-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ds-table thead th {
+  font-size: var(--table-header-font-size);
+  font-weight: var(--table-header-font-weight);
+  letter-spacing: var(--table-header-letter-spacing);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  padding: var(--table-cell-padding-vertical) var(--table-cell-padding-horizontal);
+  text-align: left;
+  user-select: none;
+}
+
+.ds-table thead th {
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.ds-table thead th:hover {
+  background-color: #e5e7eb;
+}
+
+/* Sort Indicator */
+.ds-table-sort-indicator {
+  display: inline-flex;
+  margin-left: var(--spacing-2);
+  font-size: var(--font-size-xs);
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Table Body */
+.ds-table tbody {
+  background-color: var(--color-card);
+  color: var(--color-text-primary);
+}
+
+.ds-table tbody tr {
+  border-bottom: 1px solid var(--color-border);
+  transition: background-color var(--transition-fast);
+}
+
+.ds-table tbody tr:hover {
+  background-color: var(--table-row-hover-bg);
+  cursor: pointer;
+}
+
+.ds-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+/* Table Cells */
+.ds-table td {
+  padding: var(--table-cell-padding-vertical) var(--table-cell-padding-horizontal);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+}
+
+.ds-table td.ds-table-cell-secondary {
+  color: var(--color-text-secondary);
+}
+
+/* Actions Column */
+.ds-table-action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  padding: 0;
+}
+
+.ds-table-action-button:hover {
+  background-color: var(--color-border-light);
+  color: var(--color-primary);
+}
+
+.ds-table-action-button:active {
+  background-color: var(--color-border);
+}
+
+.ds-table-action-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ds-table-action-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* Empty State */
+.ds-table-empty {
+  padding: var(--spacing-8);
+  text-align: center;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+/* Table Footer */
+.ds-table-footer {
+  background-color: var(--table-header-bg);
+  border-top: 1px solid var(--color-border);
+  padding: var(--table-cell-padding-vertical) var(--table-cell-padding-horizontal);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+/* Pagination Controls */
+.ds-pagination {
+  display: flex;
+  gap: var(--spacing-2);
+  align-items: center;
+}
+
+.ds-pagination-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-card);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  color: var(--color-text-primary);
+  transition: all var(--transition-fast);
+  font-size: var(--font-size-sm);
+}
+
+.ds-pagination-button:hover:not(:disabled) {
+  background-color: var(--color-border-light);
+  border-color: var(--color-border);
+}
+
+.ds-pagination-button:active:not(:disabled) {
+  background-color: var(--color-border);
+}
+
+.ds-pagination-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ds-pagination-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .ds-table {
+    font-size: var(--font-size-xs);
+  }
+
+  .ds-table td,
+  .ds-table th {
+    padding: var(--spacing-2) var(--spacing-3);
+  }
+
+  .ds-table-footer {
+    flex-direction: column;
+    gap: var(--spacing-4);
+    align-items: flex-start;
+  }
+
+  .ds-pagination {
+    width: 100%;
+    justify-content: center;
+  }
+}

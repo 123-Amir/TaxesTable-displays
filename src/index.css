@@ -1,0 +1,29 @@
+/* Design System Imports */
+@import './styles/design-tokens.css';
+@import './styles/layout.css';
+@import './styles/form.css';
+@import './styles/table.css';
+@import './styles/modal.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-family-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  line-height: var(--line-height-normal);
+}

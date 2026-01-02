@@ -1,0 +1,206 @@
+/* Modal Styles */
+
+.ds-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: var(--color-overlay-dark);
+  z-index: var(--z-modal-backdrop);
+  animation: fadeIn var(--transition-base);
+}
+
+.ds-modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--z-modal);
+  padding: var(--spacing-4);
+}
+
+.ds-modal-content {
+  background-color: var(--color-card);
+  border-radius: var(--modal-border-radius);
+  box-shadow: var(--shadow-modal);
+  max-width: var(--modal-max-width);
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: slideUp var(--transition-base);
+}
+
+/* Modal Header */
+.ds-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--modal-padding);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ds-modal-title {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.ds-modal-close-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.ds-modal-close-button:hover {
+  background-color: var(--color-border-light);
+  color: var(--color-text-primary);
+}
+
+.ds-modal-close-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Modal Body */
+.ds-modal-body {
+  padding: var(--modal-padding);
+}
+
+/* Modal Footer */
+.ds-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-3);
+  padding: var(--modal-padding);
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-background);
+}
+
+/* Form within Modal */
+.ds-modal-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.ds-form-group {
+  margin-bottom: var(--modal-gap-field);
+}
+
+.ds-form-group:last-child {
+  margin-bottom: 0;
+}
+
+.ds-form-label {
+  display: block;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-2);
+}
+
+.ds-form-label-required {
+  color: var(--color-danger);
+  margin-left: 2px;
+}
+
+/* Error Message */
+.ds-form-error {
+  padding: var(--spacing-3);
+  background-color: var(--color-danger-light);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  color: var(--color-danger);
+  margin-bottom: var(--modal-gap-field);
+}
+
+/* Success Message */
+.ds-form-success {
+  padding: var(--spacing-3);
+  background-color: var(--color-success-light);
+  border: 1px solid var(--color-success);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  color: var(--color-success);
+  margin-bottom: var(--modal-gap-field);
+}
+
+/* Loading State */
+.ds-modal-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+}
+
+.ds-loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .ds-modal {
+    padding: var(--spacing-4);
+  }
+
+  .ds-modal-content {
+    border-radius: var(--radius-lg);
+  }
+
+  .ds-modal-header,
+  .ds-modal-body,
+  .ds-modal-footer {
+    padding: var(--spacing-4);
+  }
+
+  .ds-modal-footer {
+    flex-direction: column-reverse;
+  }
+
+  .ds-modal-footer button {
+    width: 100%;
+  }
+}
